@@ -12,7 +12,7 @@
              itemprop="image"
              width="640"
              title="{{ property.title }}"
-             class="img-fluid">
+             class="detail-photo">
         <figcaption>Фото объекта «{{ property.title }}»</figcaption>
     </figure>
     {% endif %}
@@ -38,19 +38,18 @@
         <time datetime="{{ property.updated_at|date:'Y-m-d' }}">{{ property.updated_at|ddmmyyyy }}</time>
     </p>
     {% if property.amenities.exists %}
-    <p><strong>Удобства:</strong>
+    <p><strong>Удобства:</strong></p>
         <ul>
             {% for a in property.amenities.all %}
             <li>{{ a.name }}</li>
             {% endfor %}
         </ul>
-    </p>
     {% endif %}
 
     {% if not property.is_sold %}
     <form method="post" action="{% url 'catalog:cart_add' property.pk %}">
         {% csrf_token %}
-        <button type="submit" class="btn btn-primary" title="Добавить объект в корзину" accesskey="c">
+        <button type="submit" class="btn" title="Добавить объект в корзину" accesskey="c">
             Добавить в корзину
         </button>
     </form>

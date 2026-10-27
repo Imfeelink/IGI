@@ -1,39 +1,41 @@
 {% extends 'base.html' %}
 {% block title %}Новости{% endblock %}
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-3">
+<div class="page-head">
     <h1>Новости</h1>
     {% if user.is_staff %}<a href="{% url 'core:news_create' %}" class="btn btn-success">+ Новость</a>{% endif %}
 </div>
-<form method="get" class="row g-2 mb-3">
-    <div class="col-md-6"><input type="search" name="q" value="{{ q }}" class="form-control" placeholder="Поиск"></div>
-    <div class="col-md-4">
-        <select name="sort" class="form-select">
+<form method="get" class="filter-form" role="search">
+    <div>
+        <label for="news-q">Поиск</label>
+        <input type="search" name="q" id="news-q" value="{{ q }}" placeholder="Поиск">
+    </div>
+    <div>
+        <label for="news-sort">Сортировка</label>
+        <select name="sort" id="news-sort">
             <option value="-created_at" {% if sort == '-created_at' %}selected{% endif %}>Новые первые</option>
             <option value="created_at" {% if sort == 'created_at' %}selected{% endif %}>Старые первые</option>
             <option value="title" {% if sort == 'title' %}selected{% endif %}>По названию А-Я</option>
             <option value="-title" {% if sort == '-title' %}selected{% endif %}>По названию Я-А</option>
         </select>
     </div>
-    <div class="col-md-2"><button class="btn btn-primary w-100">OK</button></div>
+    <button type="submit" class="btn">OK</button>
 </form>
-<div class="row">
+<div class="news-grid">
 {% for item in news_list %}
-<div class="col-md-6 mb-4">
-    <div class="card h-100">
-        {% if item.image %}<img src="{{ item.image.url }}" class="card-img-top" alt="" style="height:180px;object-fit:cover;">{% endif %}
+    <article class="news-card">
+        {% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.title }}">{% endif %}
         <div class="card-body">
-            <h5>{{ item.title }}</h5>
-            <p class="text-muted small">{{ item.created_at|date:"d.m.Y H:i" }}</p>
-            <p>{{ item.short_description }}</p>
-            <a href="{% url 'core:news_detail' item.pk %}" class="btn btn-sm btn-primary">Читать далее</a>
+            <h2>{{ item.title }}</h2>
+            <p class="muted">{{ item.created_at|date:"d.m.Y H:i" }}</p>
+            <p class="news-card__excerpt">{{ item.short_description }}</p>
+            <a href="{% url 'core:news_detail' item.pk %}" class="btn btn-sm">Читать далее</a>
             {% if user.is_staff %}
             <a href="{% url 'core:news_update' item.pk %}" class="btn btn-sm btn-warning">Изм.</a>
             <a href="{% url 'core:news_delete' item.pk %}" class="btn btn-sm btn-danger">Удал.</a>
             {% endif %}
         </div>
-    </div>
-</div>
+    </article>
 {% empty %}
 <p>Новостей нет.</p>
 {% endfor %}

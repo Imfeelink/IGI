@@ -5,39 +5,35 @@
     <h1>Словарь терминов и понятий</h1>
     <p>Часто задаваемые вопросы по недвижимости. Нажмите на вопрос, чтобы увидеть ответ.</p>
 
-    <form method="get" class="row g-2 mb-3" role="search">
-        <fieldset class="col-md-12">
+    <form method="get" class="filter-form" role="search">
+        <fieldset>
             <legend class="visually-hidden">Поиск по словарю</legend>
-            <div class="row g-2">
-                <div class="col-md-6">
-                    <label for="faq-q" class="form-label">Поиск</label>
-                    <input type="search" name="q" id="faq-q" value="{{ q }}" class="form-control"
-                           placeholder="Например: ипотека" maxlength="100">
-                </div>
-                <div class="col-md-4">
-                    <label for="faq-sort" class="form-label">Сортировка</label>
-                    <select name="sort" id="faq-sort" class="form-select">
-                        <option value="-created_at" {% if sort == '-created_at' %}selected{% endif %}>Новые</option>
-                        <option value="question" {% if sort == 'question' %}selected{% endif %}>По вопросу</option>
-                    </select>
-                </div>
-                <div class="col-md-2 d-flex align-items-end">
-                    <button type="submit" class="btn btn-primary w-100">OK</button>
-                </div>
+            <div>
+                <label for="faq-q">Поиск</label>
+                <input type="search" name="q" id="faq-q" value="{{ q }}"
+                       placeholder="Например: ипотека" maxlength="100">
             </div>
+            <div>
+                <label for="faq-sort">Сортировка</label>
+                <select name="sort" id="faq-sort">
+                    <option value="-created_at" {% if sort == '-created_at' %}selected{% endif %}>Новые</option>
+                    <option value="question" {% if sort == 'question' %}selected{% endif %}>По вопросу</option>
+                </select>
+            </div>
+            <button type="submit" class="btn">OK</button>
         </fieldset>
     </form>
 
-    <dl>
+    <dl class="faq-list">
         {% for faq in faqs %}
-        <div class="mb-2">
+        <div class="faq-item">
             <details {% if forloop.first %}open{% endif %} id="faq-{{ faq.pk }}">
                 <summary>
-                    <dt style="display:inline;">{{ faq.question }}</dt>
+                    <dt>{{ faq.question }}</dt>
                 </summary>
                 <dd>
                     {{ faq.answer }}
-                    <br><small class="text-muted">Добавлено:
+                    <br><small class="muted">Добавлено:
                         <time datetime="{{ faq.created_at|date:'Y-m-d' }}">{{ faq.created_at|date:"d.m.Y" }}</time>
                     </small>
                 </dd>

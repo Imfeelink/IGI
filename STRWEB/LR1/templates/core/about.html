@@ -2,19 +2,20 @@
 {% block title %}О компании — {{ site_name }}{% endblock %}
 {% block content %}
 {% if company %}
-<article itemscope itemtype="https://schema.org/Organization">
-    <header>
-        <h1 itemprop="name">{{ company.title }}</h1>
+<article class="about-page" itemscope itemtype="https://schema.org/Organization">
+    <header class="about-logo-wrap clearfix">
         {% if company.logo %}
-        <figure>
+        <figure class="about-logo">
             <img src="{{ company.logo.url }}" alt="Логотип {{ company.title }}"
-                 itemprop="logo" width="200" title="Официальный логотип">
+                 itemprop="logo" title="Официальный логотип">
             <figcaption>Официальный логотип агентства</figcaption>
         </figure>
         {% endif %}
+        <h1 itemprop="name">{{ company.title }}</h1>
+        <p class="static-note">Риэлтерское агентство с офисом в Минске.</p>
     </header>
 
-    <section>
+    <section class="about-intro section">
         <h2>О нас</h2>
         <p itemprop="description">
             {{ company.description }}
@@ -31,6 +32,15 @@
             (источник: <cite>английская пословица</cite>).
         </p>
         <p>
+            На английском ту же мысль передают так:
+            <q lang="en" cite="https://en.wikipedia.org/wiki/My_home_is_my_castle">
+                My home is my castle
+            </q>.
+        </p>
+        <p class="text-capitalize">
+            надёжный сервис честные сделки удобный каталог
+        </p>
+        <p>
             Основаны в <time datetime="2012">2012</time> году.
             Сегодня для нас важно найти <mark>надёжный</mark> объект для клиента.
         </p>
@@ -41,7 +51,7 @@
 
     <hr>
 
-    <section id="history">
+    <section id="history" class="section">
         <h2>История по годам</h2>
         <nav aria-label="Навигация по годам">
             <p>Перейти к году:
@@ -65,7 +75,7 @@
         <p><a href="#history">↑ К началу истории</a></p>
     </section>
 
-    <section>
+    <section class="section">
         <h2>Реквизиты</h2>
         <address itemprop="address">
             <pre>{{ company.requisites|default:company.address }}</pre>
@@ -74,53 +84,56 @@
         </address>
     </section>
 
-    <section>
-        <h2>Сертификат</h2>
+    <section class="section">
+        <h2 class="certificate-title">Сертификат</h2>
         <p>Сертификат соответствия риэлтерских услуг:</p>
-        <table border="1">
-            <caption>Сертификат соответствия</caption>
-            <thead>
-                <tr>
-                    <th id="cert-field">Поле</th>
-                    <th id="cert-value">Значение</th>
-                    <th id="cert-note">Примечание</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <th id="cert-num" headers="cert-field">Номер</th>
-                    <td headers="cert-value cert-num">BY/112 03.01.001 01234</td>
-                    <td headers="cert-note cert-num" rowspan="2">Выдан БелГИСС</td>
-                </tr>
-                <tr>
-                    <th id="cert-date" headers="cert-field">Дата выдачи</th>
-                    <td headers="cert-value cert-date">
-                        <time datetime="2024-03-15">15/03/2024</time>
-                    </td>
-                </tr>
-                <tr>
-                    <th id="cert-until" headers="cert-field">Действителен до</th>
-                    <td headers="cert-value cert-until">
-                        <time datetime="2027-03-15">15/03/2027</time>
-                    </td>
-                    <td headers="cert-note cert-until">3 года</td>
-                </tr>
-                <tr>
-                    <th id="cert-scope" headers="cert-field">Область</th>
-                    <td headers="cert-value cert-scope cert-note" colspan="2">
-                        Риэлтерские услуги по купле-продаже недвижимости
-                    </td>
-                </tr>
-            </tbody>
-            <tfoot>
-                <tr>
-                    <td colspan="3">{{ company.certificate_text|default:"—" }}</td>
-                </tr>
-            </tfoot>
-        </table>
+        <div class="certificate">
+            <span class="certificate-seal" aria-hidden="true">OK</span>
+            <table>
+                <caption>Сертификат соответствия</caption>
+                <thead>
+                    <tr>
+                        <th id="cert-field">Поле</th>
+                        <th id="cert-value">Значение</th>
+                        <th id="cert-note">Примечание</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th id="cert-num" headers="cert-field">Номер</th>
+                        <td headers="cert-value cert-num">BY/112 03.01.001 01234</td>
+                        <td headers="cert-note cert-num" rowspan="2">Выдан БелГИСС</td>
+                    </tr>
+                    <tr>
+                        <th id="cert-date" headers="cert-field">Дата выдачи</th>
+                        <td headers="cert-value cert-date">
+                            <time datetime="2024-03-15">15/03/2024</time>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th id="cert-until" headers="cert-field">Действителен до</th>
+                        <td headers="cert-value cert-until">
+                            <time datetime="2027-03-15">15/03/2027</time>
+                        </td>
+                        <td headers="cert-note cert-until">3 года</td>
+                    </tr>
+                    <tr>
+                        <th id="cert-scope" headers="cert-field">Область</th>
+                        <td headers="cert-value cert-scope cert-note" colspan="2">
+                            Риэлтерские услуги по купле-продаже недвижимости
+                        </td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3">{{ company.certificate_text|default:"—" }}</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
     </section>
 
-    <section>
+    <section class="section">
         <h2>Видео о компании</h2>
         {% if company.video_file %}
         <video width="480" height="270" controls preload="metadata"
@@ -142,7 +155,7 @@
         {% endif %}
     </section>
 
-    <section>
+    <section class="section">
         <h2>Аудио-приветствие</h2>
         {% if company.audio_file %}
         <audio controls preload="none">
@@ -158,7 +171,7 @@
         {% endif %}
     </section>
 
-    <section>
+    <section class="section">
         <h2>Как подобрать объект</h2>
         <p>
             В каталоге укажите минимальную цену — параметр
@@ -173,7 +186,7 @@
         </p>
     </section>
 
-    <section>
+    <section class="section">
         <h2>О доме</h2>
         <p>
             Дом мой тих, как утренний свет,<br>
@@ -187,7 +200,7 @@
         </p>
     </section>
 
-    <aside>
+    <aside class="section">
         <details>
             <summary>Полезные термины</summary>
             <dl>
@@ -199,7 +212,7 @@
         </details>
     </aside>
 
-    <section>
+    <section class="section">
         <h2>Карта офиса</h2>
         <iframe
             src="https://www.openstreetmap.org/export/embed.html?bbox=27.55%2C53.90%2C27.57%2C53.91&amp;layer=mapnik"

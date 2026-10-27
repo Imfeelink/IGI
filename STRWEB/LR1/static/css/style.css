@@ -1,13 +1,697 @@
-body { font-family: system-ui, sans-serif; }
-.card img { object-fit: cover; }
-pre { font-family: monospace; font-size: 0.9rem; }
-.navbar .nav-logout-form {
-    display: flex;
-    align-items: stretch;
-    margin: 0;
+/* ============================================================
+   ЛР2 CSS — РиэлтПрайм (вариант 13)
+   Порядок секций = порядок лекций 4 → 5 → 6a → 6b
+   ============================================================ */
+
+/* ---------- Переменные ---------- */
+:root {
+  --navy: #1a365d;
+  --navy-dark: #0f2440;
+  --gold: #f6e05e;
+  --gold-soft: #faf3c0;
+  --bg: #f5f7fb;
+  --text: #1a202c;
+  --muted: #4a5568;
+  --border: #cbd5e0;
+  --white: #ffffff;
+  --danger: #c53030;
+  --success: #276749;
+  --radius: 8px;
+  --gap: 1rem;
 }
-.navbar .nav-logout-form button.nav-link {
-    background: none;
-    border: none;
-    cursor: pointer;
+
+/* ============================================================
+   ЛЕКЦИЯ 4 — Селекторы, псевдоклассы, псевдоэлементы
+   ============================================================ */
+
+/* Селектор типа */
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  /* Внешний шрифт + запасные (вопрос 5) */
+  font-family: "Source Serif 4", "Times New Roman", Times, serif;
+  font-size: 16px;
+  line-height: 1.6; /* вопрос 22 */
+}
+
+/* Селектор класса и id */
+.site-brand { font-weight: 700; font-size: 1.35rem; }
+#main-content { min-width: 0; }
+
+/* Группировка селекторов */
+h1, h2, h3, h4 {
+  color: var(--navy);
+  line-height: 1.25;
+  margin-top: 0;
+}
+
+/* Потомок и дочерний */
+.site-nav a { text-decoration: none; }
+.site-nav > ul > li > a { padding: 0.35em 0.55em; }
+
+/* Соседние селекторы + и ~ */
+h2 + p { margin-top: 0.4rem; }
+.certificate-title ~ p { color: var(--muted); }
+
+/* Селектор атрибута */
+a[href^="tel:"] { color: var(--navy); font-weight: 600; }
+a[href^="mailto:"] { color: var(--navy); }
+a[download] { text-decoration: underline; }
+
+/* :nth-child, :first-child */
+.site-nav__list li:first-child a { font-weight: 600; }
+.catalog-grid > *:nth-child(odd) { background: var(--white); }
+.catalog-grid > *:nth-child(even) { background: #eef2f7; }
+
+/* :hover / :focus / :active + transition (вопрос 13) */
+a {
+  color: var(--navy);
+  cursor: pointer; /* вопрос 7 */
+  transition: color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+a:hover { color: #2b6cb0; }
+a:focus { outline: 2px solid var(--gold); outline-offset: 2px; }
+a:active { color: var(--navy-dark); }
+
+.btn:hover,
+button:hover {
+  transform: translateY(-2px);
+}
+.btn:active,
+button:active {
+  transform: translateY(0);
+}
+
+/* Кавычки в зависимости от языка (вопрос 2) */
+q {
+  quotes: "«" "»" "„" "“";
+}
+q:lang(en) {
+  quotes: "“" "”" "‘" "’";
+}
+q::before { content: open-quote; }
+q::after { content: close-quote; }
+
+/* Первая буква — буквица (вопрос 3) */
+.about-intro p:first-of-type::first-letter {
+  float: left;
+  font-size: 2.8em;
+  line-height: 0.85;
+  padding-right: 0.1em;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+/* Выделение текста (вопрос 4) */
+::selection {
+  background: var(--gold);
+  color: var(--navy-dark);
+}
+
+/* Каждое слово с заглавной (вопрос 9) */
+.text-capitalize {
+  text-transform: capitalize;
+}
+
+/* Капитель (вопрос 23) */
+.certificate-title {
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  font-size: 1.4rem;
+}
+
+/* ============================================================
+   ЛЕКЦИЯ 5 — Шрифт, текст, списки, таблицы, бокс, цвет, фон
+   ============================================================ */
+
+.about-intro p:first-of-type {
+  letter-spacing: 0.03em;   /* вопрос 8 — интервал букв */
+  word-spacing: 0.12em;     /* вопрос 8 — интервал слов */
+  line-height: 1.75;        /* вопрос 22 */
+}
+
+.promo-figure img,
+.banner-item img,
+.home-logo img {
+  cursor: zoom-in; /* вопрос 7 */
+}
+
+/* Списки (история) */
+#history ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+}
+#history ol li {
+  margin-bottom: 0.5rem;
+}
+.sidebar__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.sidebar__list li {
+  margin-bottom: 0.4rem;
+}
+.sidebar__list li::before {
+  content: "▸ ";
+  color: var(--gold);
+}
+
+/* Таблица сертификата: border-collapse (вопрос 18) */
+.certificate table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 2px solid var(--navy);
+  background: var(--white);
+}
+.certificate th,
+.certificate td {
+  border: 1px solid var(--navy);
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+}
+.certificate thead th {
+  background: var(--navy);
+  color: var(--white);
+}
+.certificate caption {
+  caption-side: top;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--navy);
+}
+
+/* Бокс-модель / overflow (вопрос 15) */
+.certificate {
+  position: relative; /* якорь для absolute — вопрос 11 */
+  overflow: hidden;
+  border: 3px solid var(--navy);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.25rem 2rem;
+  margin: 1.5rem 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  /* radial-gradient (вопрос 19) */
+  background:
+    radial-gradient(circle at top right, var(--gold-soft) 0%, transparent 55%),
+    linear-gradient(180deg, #ffffff 0%, #eef2f7 100%);
+  /* анимация сертификата (вопрос 1) — left + transform */
+  animation: cert-swing 4s ease-in-out infinite;
+}
+
+.certificate-seal {
+  position: absolute; /* вопрос 11 — относительно .certificate */
+  right: 1rem;
+  top: 1rem;
+  z-index: 5; /* вопрос 14 */
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  border: 3px double var(--navy);
+  background: radial-gradient(circle, var(--gold) 0%, #d69e2e 100%);
+  color: var(--navy-dark);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 4.5rem;
+  transform-origin: center top; /* вопрос 25 */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Многоточие в новостях (вопрос 16) */
+.news-card__excerpt {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-height: 3.2em;
+}
+
+/* Колонки текста новости (вопрос 27) */
+.news-columns {
+  column-count: 2;
+  column-gap: 1.5rem;
+  column-rule: 1px solid var(--border);
+}
+
+/* Кнопки и формы (общие) */
+.btn,
+button[type="submit"],
+button[type="reset"],
+.link-button {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--navy);
+  border-radius: var(--radius);
+  background: var(--navy);
+  color: var(--white);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+.btn:hover,
+button[type="submit"]:hover {
+  background: var(--navy-dark);
+  color: var(--white);
+}
+.btn-secondary {
+  background: var(--white);
+  color: var(--navy);
+}
+.btn-success { background: var(--success); border-color: var(--success); }
+.btn-warning { background: #d69e2e; border-color: #d69e2e; color: #1a202c; }
+.btn-danger { background: var(--danger); border-color: var(--danger); }
+.btn-sm { padding: 0.25rem 0.55rem; font-size: 0.9rem; }
+.link-button {
+  background: transparent;
+  border: none;
+  color: var(--gold);
+  padding: 0.35em 0.55em;
+}
+.nav-logout-form { display: inline; margin: 0; }
+
+input, select, textarea {
+  font: inherit;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.filter-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  align-items: flex-end;
+}
+.filter-form label { display: block; font-size: 0.85rem; color: var(--muted); }
+.alert {
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: #ebf8ff;
+}
+.alert-success { background: #f0fff4; border-color: var(--success); }
+.alert-error, .alert-danger { background: #fff5f5; border-color: var(--danger); }
+.alert-warning { background: #fffff0; border-color: #d69e2e; }
+
+.badge {
+  display: inline-block;
+  padding: 0.15em 0.45em;
+  font-size: 0.75rem;
+  background: var(--muted);
+  color: var(--white);
+  border-radius: 999px;
+}
+
+img { max-width: 100%; height: auto; }
+figure { margin: 0 0 1rem; }
+figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.35rem; }
+
+/* ============================================================
+   ЛЕКЦИЯ 6a — display, position, float, flex
+   ============================================================ */
+
+/* Шапка: sticky (вопрос 11) + linear-gradient (вопрос 19) */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy) 55%, #2c5282 100%);
+  color: var(--white);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+.site-header__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.65rem 1rem;
+}
+.site-brand { color: var(--gold); }
+.site-brand:hover { color: var(--white); }
+
+/* Меню: inline-block в строку (вопрос 21) */
+.site-nav__list,
+.site-nav__auth {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+}
+.site-nav__list > li,
+.site-nav__auth > li {
+  display: inline-block;
+  margin-right: 0.15rem;
+  vertical-align: middle;
+}
+.site-nav a,
+.site-nav__user {
+  color: var(--white);
+  font-size: 0.92rem;
+}
+.site-nav a:hover { color: var(--gold); }
+
+/* Fixed — корзина относительно окна (вопрос 11) */
+.cart-fixed {
+  position: fixed;
+  right: 1rem;
+  bottom: 1.25rem;
+  z-index: 200;
+  background: var(--gold);
+  color: var(--navy-dark);
+  font-weight: 700;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  text-decoration: none;
+}
+.cart-fixed:hover {
+  color: var(--navy-dark);
+  transform: scale(1.05);
+  transform-origin: center center;
+}
+
+/* Сетка страницы */
+.layout {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 1.25rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 4rem;
+  min-height: 60vh;
+}
+.sidebar {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  height: fit-content;
+}
+.sidebar__title {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+.main-content {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+}
+
+.site-footer {
+  background: var(--navy-dark);
+  color: #cbd5e0;
+  text-align: center;
+  padding: 1.25rem 1rem;
+}
+.site-footer a { color: var(--gold); }
+.site-footer__inner { max-width: 1200px; margin: 0 auto; }
+
+/* position: static — обычный абзац (по умолчанию) */
+.static-note {
+  position: static;
+  color: var(--muted);
+}
+
+/* Float + clear (вопрос 17) */
+.about-logo-wrap {
+  overflow: hidden; /* clearfix */
+}
+.about-logo {
+  float: left;
+  margin: 0 1.25rem 0.75rem 0;
+  max-width: 180px;
+}
+.about-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.clearfix::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* Flex контакты + flex-wrap (вопрос 20) */
+.contacts-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.contact-card {
+  flex: 1 1 220px;
+  max-width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transform-origin: center top; /* вопрос 25 */
+}
+.contact-card:hover {
+  transform: translateY(-6px) scale(1.02); /* вопрос 12, 26 */
+  box-shadow: 0 8px 20px rgba(26, 54, 93, 0.15);
+}
+.contact-card img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.contact-card address { font-style: normal; }
+
+/* ============================================================
+   ЛЕКЦИЯ 6b — grid, transform, animation, media
+   ============================================================ */
+
+/* Grid каталога (вопрос 10) */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+.catalog-card,
+.property-card,
+.news-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--white);
+  padding: 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transform-origin: center top;
+}
+.catalog-card:hover,
+.property-card:hover,
+.news-card:hover {
+  transform: scale(1.03) translateY(-4px);
+  box-shadow: 0 10px 24px rgba(26, 54, 93, 0.18);
+}
+.partner-card:hover {
+  transform: skew(-2deg, 0deg); /* вопрос 26 — skew */
+}
+.catalog-card img,
+.property-card img,
+.news-card img,
+.banner-item img,
+.promo-figure img,
+.home-news img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+.catalog-card .card-body,
+.property-card .card-body,
+.news-card .card-body {
+  padding: 0.85rem 1rem 1rem;
+}
+
+.banner-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.banner-item figcaption { text-align: center; }
+
+.partners-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  align-items: center;
+}
+.partners-grid img {
+  width: 120px;
+  height: 60px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+/* Анимация сертификата (вопросы 1, 12) — left + translate */
+@keyframes cert-swing {
+  0%   { left: 0; transform: translateX(0); }
+  50%  { left: 6px; transform: translateX(4px); }
+  100% { left: 0; transform: translateX(0); }
+}
+
+.home-hero { margin-bottom: 1.5rem; }
+.home-logo { margin-bottom: 0.75rem; }
+.lead { font-size: 1.15rem; color: var(--muted); }
+.muted, .text-muted { color: var(--muted); }
+.section { margin-bottom: 1.75rem; }
+
+pre {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.9rem;
+  background: #edf2f7;
+  padding: 0.75rem;
+  overflow-x: auto;
+  border-radius: var(--radius);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+}
+.data-table th,
+.data-table td {
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.65rem;
+  text-align: left;
+}
+.data-table thead th {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.auth-form {
+  max-width: 28rem;
+}
+.auth-form input {
+  width: 100%;
+  display: block;
+  margin-top: 0.25rem;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+.faq-item {
+  margin-bottom: 0.65rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.faq-item dt { display: inline; font-weight: 600; }
+.detail-photo {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+.filter-form fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: flex-end;
+  width: 100%;
+}
+
+iframe, video, audio {
+  max-width: 100%;
+}
+
+/* ============================================================
+   МЕДИАЗАПРОСЫ (вопрос 6) — минимум 3
+   ============================================================ */
+
+/* Широкий экран */
+@media (min-width: 1001px) {
+  body { font-size: 17px; }
+  .layout { grid-template-columns: 200px 1fr; }
+}
+
+/* Средний экран */
+@media (max-width: 1000px) and (min-width: 601px) {
+  body { font-size: 16px; }
+  .layout { grid-template-columns: 160px 1fr; }
+  .news-columns { column-count: 2; }
+  .site-nav__list > li > a { font-size: 0.85rem; padding: 0.25em 0.4em; }
+}
+
+/* Узкий экран: одна колонка, скрыть сайдбар (вопрос 24 display:none) */
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  .layout {
+    grid-template-columns: 1fr;
+    padding-bottom: 5rem;
+  }
+  .sidebar {
+    display: none; /* вопрос 24 */
+  }
+  .news-columns {
+    column-count: 1;
+  }
+  .catalog-grid,
+  .news-grid,
+  .banner-list {
+    grid-template-columns: 1fr;
+  }
+  .site-nav__list > li,
+  .site-nav__auth > li {
+    display: inline-block;
+  }
+  .certificate-seal {
+    width: 3.5rem;
+    height: 3.5rem;
+    line-height: 3.5rem;
+    font-size: 0.6rem;
+  }
+  .cart-fixed {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.55rem 0.85rem;
+    font-size: 0.9rem;
+  }
 }
