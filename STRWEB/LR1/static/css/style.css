@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap");
+
 /* ============================================================
    ЛР2 CSS — РиэлтПрайм (вариант 13)
    Порядок секций = порядок лекций 4 → 5 → 6a → 6b
@@ -67,6 +69,7 @@ a[href^="mailto:"] { color: var(--navy); }
 a[href$=".txt"] { text-decoration: underline dotted; }
 a[download] { text-decoration: underline; }
 a[target="_blank"] { border-bottom: 1px dashed var(--gold); }
+a[href*="google"] { color: #ea4335; }
 img[alt="Apple"] { filter: contrast(1.05); }
 
 /* :nth-child, :first-child */
@@ -283,6 +286,7 @@ q::after { content: close-quote; }
 .news-card__excerpt {
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
