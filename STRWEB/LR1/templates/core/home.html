@@ -11,12 +11,40 @@
         <figcaption><span itemprop="name">{{ company.title }}</span></figcaption>
     </figure>
     {% else %}
-    <h1 itemprop="name">Риэлтерское агентство {{ site_name }}</h1>
+    <h1 class="company-title" itemprop="name">Риэлтерское агентство {{ site_name }}</h1>
     {% endif %}
     <p class="lead" itemprop="description">
         Продажа объектов недвижимости через Интернет.
         Коммерческий отдел отслеживает финансовые показатели.
     </p>
+</section>
+
+{# Анимация варианта 13: дом, окна, сад, облака, дверь, слоган #}
+<section class="section house-scene" aria-label="Рекламная анимация">
+    <div class="house-sky">
+        <span class="cloud cloud--1"></span>
+        <span class="cloud cloud--2"></span>
+        <span class="cloud cloud--3"></span>
+    </div>
+    <div class="house-garden">
+        <span class="tree tree--1"></span>
+        <span class="tree tree--2"></span>
+        <span class="tree tree--3"></span>
+        <span class="tree tree--4"></span>
+    </div>
+    <div class="house">
+        <div class="house-roof"></div>
+        <div class="house-body">
+            <span class="window window--1"></span>
+            <span class="window window--2"></span>
+            <span class="window window--3"></span>
+            <span class="window window--4"></span>
+            <div class="house-door">
+                <span class="house-door__panel"></span>
+            </div>
+        </div>
+    </div>
+    <p class="house-slogan">Ваш дом мечты — с РиэлтПрайм</p>
 </section>
 
 <section class="section">
@@ -78,12 +106,13 @@
 
 {% if latest_news %}
 <section class="section home-news">
+    <span class="news-badge">Свежее</span>
     <article>
         <h2>Последняя новость</h2>
         {% if latest_news.image %}
         <img src="{{ latest_news.image.url }}" alt="{{ latest_news.title }}">
         {% endif %}
-        <p class="muted">
+        <p class="muted home-news__date">
             <time datetime="{{ latest_news.created_at|date:'c' }}">{{ latest_news.created_at|ddmmyyyy }}</time>
         </p>
         <h3>{{ latest_news.title }}</h3>

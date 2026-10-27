@@ -62,7 +62,7 @@
                 {% endfor %}
             </p>
         </nav>
-        <ol>
+        <ol class="unicode-list history-list">
             {% for hy in company.history_years.all %}
             <li id="year-{{ hy.year }}">
                 <strong><time datetime="{{ hy.year }}">{{ hy.year }}</time>:</strong>
@@ -126,7 +126,8 @@
                 </tbody>
                 <tfoot>
                     <tr>
-                        <td colspan="3">{{ company.certificate_text|default:"—" }}</td>
+                        <td colspan="2">{{ company.certificate_text|default:"—" }}</td>
+                        <td></td>
                     </tr>
                 </tfoot>
             </table>

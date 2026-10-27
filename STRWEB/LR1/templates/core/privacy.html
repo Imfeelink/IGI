@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% block title %}Политика конфиденциальности{% endblock %}
 {% block content %}
-<article>
+<article class="privacy-page">
     <h1>{{ policy.title|default:"Политика конфиденциальности" }}</h1>
     {% if policy %}
     <p class="text-muted">
