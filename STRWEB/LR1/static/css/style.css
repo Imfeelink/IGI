@@ -102,6 +102,23 @@ button:active {
   transform: translateY(0);
 }
 
+a.btn:link,
+a.btn:visited,
+a.btn:hover,
+a.btn:active {
+  color: var(--white);
+  text-decoration: none;
+}
+a.btn-secondary:link,
+a.btn-secondary:visited,
+a.btn-secondary:hover {
+  color: var(--navy);
+}
+a.btn-warning:link,
+a.btn-warning:visited {
+  color: #1a202c;
+}
+
 /* Кавычки в зависимости от языка (вопрос 2) */
 q {
   quotes: "«" "»" "„" "“";
@@ -115,9 +132,10 @@ q::after { content: close-quote; }
 /* Первая буква — буквица (вопрос 3) */
 .about-intro p:first-of-type::first-letter {
   float: left;
-  font-size: 2.8em;
-  line-height: 0.85;
-  padding-right: 0.1em;
+  font-size: 2.2em;
+  line-height: 0.95;
+  margin: 0 0.06em 0 0;
+  padding: 0;
   color: var(--navy);
   font-weight: 700;
 }
@@ -146,13 +164,16 @@ q::after { content: close-quote; }
 
 .about-intro p:first-of-type {
   letter-spacing: 0.03em;
-  word-spacing: 0.12em;
+  word-spacing: 0.08em;
   line-height: 1.75;
-  text-indent: 1.5em; /* красная строка */
+  text-indent: 0;
   text-align: justify;
   hyphens: auto;
   overflow-wrap: break-word;
   word-break: normal;
+}
+.about-intro p + p {
+  text-indent: 1.5em;
 }
 
 /* Контекст ::before / ::after у фрагмента */
@@ -204,7 +225,7 @@ q::after { content: close-quote; }
 .sidebar__list {
   list-style: none;
   padding: 0;
-  margin: 0;
+    margin: 0;
 }
 .sidebar__list li {
   margin-bottom: 0.4rem;
@@ -214,44 +235,22 @@ q::after { content: close-quote; }
   color: var(--gold);
 }
 
-/* Таблица сертификата: border-collapse (вопрос 18) */
-.certificate table {
-  width: 100%;
-  border-collapse: collapse;
-  border: 2px solid var(--navy);
-  background: var(--white);
-}
-.certificate th,
-.certificate td {
-  border: 1px solid var(--navy);
-  padding: 0.55rem 0.75rem;
-  text-align: left;
-}
-.certificate thead th {
-  background: var(--navy);
-  color: var(--white);
-}
-.certificate caption {
-  caption-side: top;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-  color: var(--navy);
-}
-
-/* Сертификат: border-image + префиксы, фон, градиент, z-index */
+/* Контейнер сертификата: border-image + префиксы, фон, градиенты */
 .certificate {
-  position: relative;
+  position: relative; /* Опорная система координат для абсолютной печати */
   overflow: hidden;
   padding: 1.5rem 1.5rem 2rem;
   margin: 1.5rem 0;
   max-width: 100%;
   box-sizing: border-box;
   border: 20px solid transparent;
+  /* Графическая рамка с вендорными префиксами (Лекция 5, слайд 38) */
   -moz-border-image: url("/static/images/border-frame.png") 30 round round;
   -webkit-border-image: url("/static/images/border-frame.png") 30 round round;
   -o-border-image: url("/static/images/border-frame.png") 30 round round;
   border-image: url("/static/images/border-frame.png") 30 round round;
   background-color: #fffef8;
+  /* Многослойный фон: радиальный градиент + линейный градиент + водяной знак */
   background-image:
     radial-gradient(circle at top right, var(--gold-soft) 0%, transparent 55%),
     linear-gradient(180deg, #ffffff 0%, #eef2f7 100%),
@@ -263,23 +262,54 @@ q::after { content: close-quote; }
   font-family: "Source Serif 4", "Times New Roman", serif;
 }
 
+/* Печать "OK": компактная, сверху справа, не перекрывает текст */
 .certificate-seal {
-  position: absolute; /* вопрос 11 — относительно .certificate */
-  right: 1rem;
-  top: 1rem;
-  z-index: 5; /* вопрос 14 */
-  width: 4.5rem;
-  height: 4.5rem;
-  border-radius: 50%;
-  border: 3px double var(--navy);
+  position: absolute;      /* Абсолютное позиционирование относительно .certificate */
+  right: 0rem;          /* Отступ от правого края */
+  top: 2rem;            /* Вернули наверх */
+  bottom: auto;
+  z-index: 5;              /* Поверх фона и элементов */
+  width: 3rem;           /* Компактный размер круга */
+  height: 3rem;
+  border-radius: 50%;      /* Идеальный круг */
+  border: 2px double var(--navy);
   background: radial-gradient(circle, var(--gold) 0%, #d69e2e 100%);
   color: var(--navy-dark);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-align: center;
-  line-height: 4.5rem;
-  transform-origin: center top; /* вопрос 25 */
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  line-height: 3rem;     /* Вертикальное центрирование надписи "OK" */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  pointer-events: none;    /* Клики мыши проходят сквозь марку */
+}
+
+/* Таблица сертификата (объединили в одно правило, убрали лишний margin) */
+.certificate table {
+  width: 100%;
+  border-collapse: collapse; /* Убираем двойные рамки между ячейками */
+  border: 2px solid var(--navy);
+  background: var(--white);
+  margin-bottom: 0.5rem;
+}
+
+.certificate th,
+.certificate td {
+  border: 1px solid var(--navy);
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.certificate thead th {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.certificate caption {
+  caption-side: top;        /* Заголовок над таблицей (Лекция 6A, слайд 111) */
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--navy);
 }
 
 /* Многоточие в новостях (вопрос 16) */
@@ -395,8 +425,15 @@ figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.35rem; }
   margin: 0 auto;
   padding: 0.65rem 1rem;
 }
-.site-brand { color: var(--gold); }
-.site-brand:hover { color: var(--white); }
+.site-brand,
+.site-brand:link,
+.site-brand:visited { color: var(--gold); }
+.site-brand:hover { color: #fff8dc; }
+.site-nav a:link,
+.site-nav a:visited { color: #f7fafc; }
+.site-nav a:hover { color: var(--gold); }
+.site-footer a:link,
+.site-footer a:visited { color: var(--gold); }
 
 /* Меню: inline-block в строку (вопрос 21) */
 .site-nav__list,
@@ -665,13 +702,8 @@ figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.35rem; }
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 .home-news__date {
-  position: absolute;
-  left: 1rem;
-  bottom: 1rem;
-  z-index: 1;
-  background: rgba(255, 255, 255, 0.9);
-  padding: 0.15rem 0.4rem;
-  border-radius: 4px;
+  position: static;
+  margin: 0.25rem 0 0.75rem;
 }
 
 .home-hero { margin-bottom: 1.5rem; }
@@ -736,7 +768,7 @@ pre {
   border-radius: var(--radius);
 }
 .filter-form fieldset {
-  border: none;
+    border: none;
   padding: 0;
   margin: 0;
   display: flex;
@@ -791,10 +823,12 @@ iframe, video, audio {
     display: inline-block;
   }
   .certificate-seal {
-    width: 3.5rem;
-    height: 3.5rem;
-    line-height: 3.5rem;
-    font-size: 0.6rem;
+    width: 2rem;
+    height: 2rem;
+    line-height: 1.8rem;
+    font-size: 0.55rem;
+    right: 0.6rem;
+    top: 0.6rem;
   }
   .cart-fixed {
     right: 0.75rem;
@@ -921,8 +955,8 @@ iframe, video, audio {
   position: absolute;
   left: 50%;
   bottom: 14%;
-  width: 160px;
-  margin-left: -80px;
+  width: 180px;
+  margin-left: -90px;
   z-index: 2;
 }
 

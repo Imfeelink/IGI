@@ -111,10 +111,10 @@
         {% if latest_news.image %}
         <img src="{{ latest_news.image.url }}" alt="{{ latest_news.title }}">
         {% endif %}
+        <h3>{{ latest_news.title }}</h3>
         <p class="muted home-news__date">
             <time datetime="{{ latest_news.created_at|date:'c' }}">{{ latest_news.created_at|ddmmyyyy }}</time>
         </p>
-        <h3>{{ latest_news.title }}</h3>
         <p>{{ latest_news.short_description }}</p>
         <a class="btn" href="{% url 'core:news_detail' latest_news.pk %}">Читать далее</a>
     </article>
