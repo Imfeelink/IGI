@@ -1,11 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap");
 
-/* ============================================================
-   ЛР2 CSS — РиэлтПрайм (вариант 13)
-   Порядок секций = порядок лекций 4 → 5 → 6a → 6b
-   ============================================================ */
-
-/* ---------- Переменные ---------- */
+/* ---------- Переменные палитры и геометрии ---------- */
 :root {
   --navy: #1a365d;
   --navy-dark: #0f2440;
@@ -22,11 +17,7 @@
   --gap: 1rem;
 }
 
-/* ============================================================
-   ЛЕКЦИЯ 4 — Селекторы, псевдоклассы, псевдоэлементы
-   ============================================================ */
-
-/* Селектор типа */
+/* ---------- Базовые стили и фон страницы ---------- */
 body {
   margin: 0;
   padding: 0;
@@ -35,7 +26,7 @@ body {
   font-family: "Source Serif 4", "Times New Roman", Times, serif;
   font-size: 16px;
   line-height: 1.6;
-  /* Задний фон сайта */
+  /* Многослойный зафиксированный фон */
   background-color: var(--bg);
   background-image:
     linear-gradient(180deg, rgba(245, 247, 251, 0.92) 0%, rgba(238, 242, 247, 0.95) 100%),
@@ -44,26 +35,26 @@ body {
   background-attachment: fixed;
 }
 
-/* Селектор класса и id */
+/* Бренд и контейнер контента */
 .site-brand { font-weight: 700; font-size: 1.35rem; }
 #main-content { min-width: 0; }
 
-/* Группировка селекторов */
+/* Заголовки */
 h1, h2, h3, h4 {
   color: var(--navy);
   line-height: 1.25;
   margin-top: 0;
 }
 
-/* Потомок и дочерний */
+/* Навигация: потомки и дочерние элементы */
 .site-nav a { text-decoration: none; }
 .site-nav > ul > li > a { padding: 0.35em 0.55em; }
 
-/* Соседние селекторы + и ~ */
+/* Соседние элементы */
 h2 + p { margin-top: 0.4rem; }
 .certificate-title ~ p { color: var(--muted); }
 
-/* Селекторы атрибутов: начинается / заканчивается / точное значение */
+/* Селекторы атрибутов: префикс, суффикс, вхождение, точное совпадение */
 a[href^="tel:"] { color: var(--navy); font-weight: 600; }
 a[href^="mailto:"] { color: var(--navy); }
 a[href$=".txt"] { text-decoration: underline dotted; }
@@ -72,12 +63,12 @@ a[target="_blank"] { border-bottom: 1px dashed var(--gold); }
 a[href*="google"] { color: #ea4335; }
 img[alt="Apple"] { filter: contrast(1.05); }
 
-/* :nth-child, :first-child */
+/* Стилизация первого и чередующихся элементов */
 .site-nav__list li:first-child a { font-weight: 600; }
 .catalog-grid > *:nth-child(odd) { background: var(--white); }
 .catalog-grid > *:nth-child(even) { background: #eef2f7; }
 
-/* Динамические состояния ссылок + focus */
+/* Состояния ссылок и плавные переходы */
 a:link { color: var(--navy); }
 a:visited { color: #553c9a; }
 a:hover { color: #2b6cb0; }
@@ -88,9 +79,10 @@ a {
   transition: color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
 }
 
+/* Кнопки и курсор */
 .btn,
 button {
-  cursor: pointer; /* курсор на кнопках */
+  cursor: pointer;
 }
 .btn:hover,
 button:hover {
@@ -119,7 +111,7 @@ a.btn-warning:visited {
   color: #1a202c;
 }
 
-/* Кавычки в зависимости от языка (вопрос 2) */
+/* Кавычки в зависимости от языка цитаты */
 q {
   quotes: "«" "»" "„" "“";
 }
@@ -129,7 +121,7 @@ q:lang(en) {
 q::before { content: open-quote; }
 q::after { content: close-quote; }
 
-/* Первая буква — буквица (вопрос 3) */
+/* Буквица первой буквы абзаца */
 .about-intro p:first-of-type::first-letter {
   float: left;
   font-size: 2.2em;
@@ -140,28 +132,25 @@ q::after { content: close-quote; }
   font-weight: 700;
 }
 
-/* Выделение текста (вопрос 4) */
+/* Пользовательский стиль при выделении текста мышью */
 ::selection {
   background: var(--gold);
   color: var(--navy-dark);
 }
 
-/* Каждое слово с заглавной (вопрос 9) */
+/* Преобразование регистра: каждое слово с заглавной */
 .text-capitalize {
   text-transform: capitalize;
 }
 
-/* Капитель (вопрос 23) */
+/* Оформление капителью */
 .certificate-title {
   font-variant: small-caps;
   letter-spacing: 0.08em;
   font-size: 1.4rem;
 }
 
-/* ============================================================
-   ЛЕКЦИЯ 5 — Шрифт, текст, списки, таблицы, бокс, цвет, фон
-   ============================================================ */
-
+/* ---------- Настройка текстового фрагмента ---------- */
 .about-intro p:first-of-type {
   letter-spacing: 0.03em;
   word-spacing: 0.08em;
@@ -173,10 +162,10 @@ q::after { content: close-quote; }
   word-break: normal;
 }
 .about-intro p + p {
-  text-indent: 1.5em;
+  text-indent: 1.5em; /* красная строка для последующих абзацев */
 }
 
-/* Контекст ::before / ::after у фрагмента */
+/* Генерация контекста до и после фрагмента */
 .about-intro blockquote::before {
   content: "Миссия: ";
   font-weight: 700;
@@ -188,7 +177,7 @@ q::after { content: close-quote; }
   color: var(--muted);
 }
 
-/* Кернинг названия компании */
+/* Кернинг для наименования компании */
 .site-brand,
 .company-title,
 .home-logo figcaption {
@@ -197,19 +186,20 @@ q::after { content: close-quote; }
   font-weight: 700;
 }
 
+/* Курсор увеличения для изображений */
 .promo-figure img,
 .banner-item img,
 .home-logo img {
-  cursor: zoom-in; /* вопрос 7 */
+  cursor: zoom-in;
 }
 
-/* Списки: первый / последний / n-й */
+/* Списки: первый, последний, четный */
 #history ol li { margin-bottom: 0.5rem; }
 #history ol li:first-child { font-weight: 600; }
 #history ol li:last-child { border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
 #history ol li:nth-child(2n) { background: #f7fafc; }
 
-/* Маркеры юникодом (шестнадцатеричная нотация) */
+/* Маркеры списков символами Юникода */
 .unicode-list,
 .history-list {
   list-style-type: none;
@@ -217,7 +207,7 @@ q::after { content: close-quote; }
 }
 .unicode-list li::before,
 .history-list li::before {
-  content: "\2714\00a0"; /* галочка + неразрывный пробел */
+  content: "\2714\00a0"; /* галочка */
   color: var(--gold);
   font-weight: 700;
 }
@@ -225,32 +215,31 @@ q::after { content: close-quote; }
 .sidebar__list {
   list-style: none;
   padding: 0;
-    margin: 0;
+  margin: 0;
 }
 .sidebar__list li {
   margin-bottom: 0.4rem;
 }
 .sidebar__list li::before {
-  content: "\25ba\00a0"; /* ▶ */
+  content: "\25ba\00a0"; /* стрелочка */
   color: var(--gold);
 }
 
-/* Контейнер сертификата: border-image + префиксы, фон, градиенты */
+/* ---------- Сертификат: графическая рамка, фон и печать ---------- */
 .certificate {
-  position: relative; /* Опорная система координат для абсолютной печати */
+  position: relative; 
   overflow: hidden;
   padding: 1.5rem 1.5rem 2rem;
   margin: 1.5rem 0;
   max-width: 100%;
   box-sizing: border-box;
   border: 20px solid transparent;
-  /* Графическая рамка с вендорными префиксами (Лекция 5, слайд 38) */
+  /* vendor prefix */
   -moz-border-image: url("/static/images/border-frame.png") 30 round round;
   -webkit-border-image: url("/static/images/border-frame.png") 30 round round;
   -o-border-image: url("/static/images/border-frame.png") 30 round round;
   border-image: url("/static/images/border-frame.png") 30 round round;
   background-color: #fffef8;
-  /* Многослойный фон: радиальный градиент + линейный градиент + водяной знак */
   background-image:
     radial-gradient(circle at top right, var(--gold-soft) 0%, transparent 55%),
     linear-gradient(180deg, #ffffff 0%, #eef2f7 100%),
@@ -262,31 +251,29 @@ q::after { content: close-quote; }
   font-family: "Source Serif 4", "Times New Roman", serif;
 }
 
-/* Печать "OK": компактная, сверху справа, не перекрывает текст */
 .certificate-seal {
-  position: absolute;      /* Абсолютное позиционирование относительно .certificate */
-  right: 0rem;          /* Отступ от правого края */
-  top: 2rem;            /* Вернули наверх */
-  bottom: auto;
-  z-index: 5;              /* Поверх фона и элементов */
-  width: 3rem;           /* Компактный размер круга */
+  position: absolute;
+  right: 0rem;
+  top: 2rem;
+  z-index: 5;
+  width: 3rem;
   height: 3rem;
-  border-radius: 50%;      /* Идеальный круг */
+  border-radius: 50%;
   border: 2px double var(--navy);
   background: radial-gradient(circle, var(--gold) 0%, #d69e2e 100%);
   color: var(--navy-dark);
   font-size: 0.75rem;
   font-weight: 700;
   text-align: center;
-  line-height: 3rem;     /* Вертикальное центрирование надписи "OK" */
+  line-height: 3rem;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-  pointer-events: none;    /* Клики мыши проходят сквозь марку */
+  pointer-events: none;
 }
 
-/* Таблица сертификата (объединили в одно правило, убрали лишний margin) */
+/* Таблица сертификата */
 .certificate table {
   width: 100%;
-  border-collapse: collapse; /* Убираем двойные рамки между ячейками */
+  border-collapse: collapse; 
   border: 2px solid var(--navy);
   background: var(--white);
   margin-bottom: 0.5rem;
@@ -306,13 +293,13 @@ q::after { content: close-quote; }
 }
 
 .certificate caption {
-  caption-side: top;        /* Заголовок над таблицей (Лекция 6A, слайд 111) */
+  caption-side: top; /* заголовок над таблицей */
   font-weight: 600;
   margin-bottom: 0.5rem;
   color: var(--navy);
 }
 
-/* Многоточие в новостях (вопрос 16) */
+/* Ограничение текста статьи многоточием */
 .news-card__excerpt {
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -323,14 +310,14 @@ q::after { content: close-quote; }
   max-height: 3.2em;
 }
 
-/* Колонки текста новости (вопрос 27) */
+/* Многоколоночный макет статьи */
 .news-columns {
   column-count: 2;
   column-gap: 1.5rem;
   column-rule: 1px solid var(--border);
 }
 
-/* Кнопки и формы (общие) */
+/* Общие элементы форм и кнопок */
 .btn,
 button[type="submit"],
 button[type="reset"],
@@ -407,11 +394,9 @@ img { max-width: 100%; height: auto; }
 figure { margin: 0 0 1rem; }
 figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.35rem; }
 
-/* ============================================================
-   ЛЕКЦИЯ 6a — display, position, float, flex
-   ============================================================ */
+/* ---------- Шапка, меню и фиксированные элементы ---------- */
 
-/* Шапка: sticky (вопрос 11) + linear-gradient (вопрос 19) */
+/* Липкая шапка */
 .site-header {
   position: sticky;
   top: 0;
@@ -435,7 +420,7 @@ figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.35rem; }
 .site-footer a:link,
 .site-footer a:visited { color: var(--gold); }
 
-/* Меню: inline-block в строку (вопрос 21) */
+/* Горизонтальное меню на inline-block */
 .site-nav__list,
 .site-nav__auth {
   list-style: none;
@@ -455,7 +440,7 @@ figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.35rem; }
 }
 .site-nav a:hover { color: var(--gold); }
 
-/* Fixed — корзина относительно окна (вопрос 11) */
+/* Фиксированная корзина относительно окна */
 .cart-fixed {
   position: fixed;
   right: 1rem;
@@ -475,7 +460,7 @@ figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.35rem; }
   transform-origin: center center;
 }
 
-/* Сетка страницы */
+/* Двухколоночная раскладка сайта */
 .layout {
   display: grid;
   grid-template-columns: 180px 1fr;
@@ -512,15 +497,15 @@ figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.35rem; }
 .site-footer a { color: var(--gold); }
 .site-footer__inner { max-width: 1200px; margin: 0 auto; }
 
-/* position: static — обычный абзац (по умолчанию) */
+/* Статическое позиционирование в потоке */
 .static-note {
   position: static;
   color: var(--muted);
 }
 
-/* Float + clear (вопрос 17) */
+/* Обтекание логотипа и клирфикс */
 .about-logo-wrap {
-  overflow: hidden; /* clearfix */
+  overflow: hidden;
 }
 .about-logo {
   float: left;
@@ -544,10 +529,10 @@ figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.35rem; }
   clear: both;
 }
 
-/* Flex контакты + flex-wrap (вопрос 20) */
+/* Flexbox для карточек контактов */
 .contacts-grid {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: wrap; /* перенос на следующую строку */
   gap: 1rem;
 }
 .contact-card {
@@ -560,10 +545,10 @@ figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.35rem; }
   border-radius: var(--radius);
   background: var(--white);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
-  transform-origin: center top; /* вопрос 25 */
+  transform-origin: center top;
 }
 .contact-card:hover {
-  transform: translateY(-6px) scale(1.02); /* вопрос 12, 26 */
+  transform: translateY(-6px) scale(1.02);
   box-shadow: 0 8px 20px rgba(26, 54, 93, 0.15);
 }
 .contact-card img {
@@ -574,11 +559,7 @@ figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.35rem; }
 }
 .contact-card address { font-style: normal; }
 
-/* ============================================================
-   ЛЕКЦИЯ 6b — grid, transform, animation, media
-   ============================================================ */
-
-/* Grid каталога (вопрос 10) */
+/* ---------- CSS Grid Layout для каталога и карточек ---------- */
 .catalog-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -632,6 +613,7 @@ figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.35rem; }
 }
 .banner-item figcaption { text-align: center; }
 
+/* Круглые блоки партнеров */
 .partners-grid {
   display: flex;
   flex-wrap: wrap;
@@ -683,7 +665,7 @@ figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.35rem; }
   margin-bottom: 1rem;
 }
 
-/* Последняя новость: position */
+/* Позиционирование инфо о последней новости */
 .home-news {
   position: relative;
   padding-top: 0.5rem;
@@ -768,7 +750,7 @@ pre {
   border-radius: var(--radius);
 }
 .filter-form fieldset {
-    border: none;
+  border: none;
   padding: 0;
   margin: 0;
   display: flex;
@@ -782,17 +764,15 @@ iframe, video, audio {
   max-width: 100%;
 }
 
-/* ============================================================
-   МЕДИАЗАПРОСЫ (вопрос 6) — минимум 3
-   ============================================================ */
+/* ---------- Адаптивные медиазапросы ---------- */
 
-/* Широкий экран */
+/* Большой экран */
 @media (min-width: 1001px) {
   body { font-size: 17px; }
   .layout { grid-template-columns: 200px 1fr; }
 }
 
-/* Средний экран */
+/* Средний экран (планшет) */
 @media (max-width: 1000px) and (min-width: 601px) {
   body { font-size: 16px; }
   .layout { grid-template-columns: 160px 1fr; }
@@ -800,7 +780,7 @@ iframe, video, audio {
   .site-nav__list > li > a { font-size: 0.85rem; padding: 0.25em 0.4em; }
 }
 
-/* Узкий экран: одна колонка, скрыть сайдбар (вопрос 24 display:none) */
+/* Мобильный экран: переход в одну колонку и скрытие сайдбара */
 @media (max-width: 600px) {
   body { font-size: 15px; }
   .layout {
@@ -808,7 +788,7 @@ iframe, video, audio {
     padding-bottom: 5rem;
   }
   .sidebar {
-    display: none; /* вопрос 24 */
+    display: none;
   }
   .news-columns {
     column-count: 1;
@@ -839,17 +819,16 @@ iframe, video, audio {
   .house-scene { height: 280px; }
 }
 
-/* Медиазапрос по высоте области отображения */
+/* Ограничение по высоте экрана */
 @media (max-height: 500px) {
   .site-header { position: relative; }
   .house-scene { height: 240px; }
   .layout { padding-top: 0.5rem; }
 }
 
-/* ============================================================
-   Вариант 13: прелоадер + сюжетная анимация дома
-   ============================================================ */
+/* ---------- Прелоадер и сюжетная анимация дома ---------- */
 
+/* Прелоадер: три пульсирующие точки */
 .preloader {
   display: flex;
   justify-content: center;
@@ -878,6 +857,7 @@ iframe, video, audio {
   }
 }
 
+/* Сцена дома с газоном и небом */
 .house-scene {
   position: relative;
   overflow: hidden;
@@ -892,6 +872,7 @@ iframe, video, audio {
   inset: 0 0 45% 0;
 }
 
+/* Плывущие облака */
 .cloud {
   position: absolute;
   top: 18%;
@@ -928,6 +909,7 @@ iframe, video, audio {
   height: 46%;
 }
 
+/* Деревья на границах */
 .tree {
   position: absolute;
   bottom: 18%;
@@ -951,6 +933,7 @@ iframe, video, audio {
 .tree--3 { right: 16%; left: auto; }
 .tree--4 { right: 6%; left: auto; border-bottom-color: #276749; }
 
+/* Дом и крыша */
 .house {
   position: absolute;
   left: 50%;
@@ -979,6 +962,7 @@ iframe, video, audio {
   box-sizing: border-box;
 }
 
+/* Окна: последовательное включение света */
 .window {
   position: absolute;
   width: 28px;
@@ -998,6 +982,7 @@ iframe, video, audio {
   80%, 100% { background: #2c3e50; box-shadow: none; }
 }
 
+/* Входная дверь с 3D-открыванием */
 .house-door {
   position: absolute;
   left: 50%;
@@ -1024,6 +1009,7 @@ iframe, video, audio {
   100% { transform: rotateY(0deg); }
 }
 
+/* Всплывающий слоган */
 .house-slogan {
   position: absolute;
   left: 0;
@@ -1045,7 +1031,7 @@ iframe, video, audio {
   100% { opacity: 0; transform: translateY(-4px); }
 }
 
-/* Псевдоклассы форм */
+/* ---------- Псевдоклассы элементов форм ---------- */
 input:required,
 textarea:required,
 select:required {
@@ -1090,13 +1076,13 @@ select {
   max-width: 36rem;
 }
 
-/* Первая строка абзаца */
+/* Первая строка текста */
 .about-intro p:first-of-type::first-line {
   font-weight: 600;
   color: var(--navy);
 }
 
-/* Таблицы: пустые ячейки, строки, выравнивание */
+/* Стилизация строк и пустых ячеек таблиц */
 .certificate table td:empty,
 .data-table td:empty {
   background-color: #edf2f7;
@@ -1131,7 +1117,7 @@ select {
   border-bottom-width: 2px;
 }
 
-/* Вакансии: float / clear */
+/* Плавающие блоки вакансий */
 .vacancy-card {
   border: 1px solid var(--border);
   margin-bottom: 1rem;
@@ -1151,7 +1137,7 @@ select {
   margin-top: 10px;
 }
 
-/* Реквизиты, видео/аудио, политика */
+/* Оформление медиа и специальных страниц */
 address pre {
   font-family: "Source Serif 4", Georgia, serif;
   font-size: 0.95rem;
